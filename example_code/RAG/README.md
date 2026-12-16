@@ -5,7 +5,6 @@ This directory contains all files and resources required for Stage 3 of the proj
 
 The Streamlit application provides a user-friendly interface for interacting with the pipeline without requiring direct execution or modification of the source code.
 
----
 ## Running the Application
 
 To launch the Streamlit web application, open a terminal in the project directory and execute the following command:
