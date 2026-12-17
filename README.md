@@ -283,6 +283,206 @@ This may be particularly useful when distinguishing between closely related busi
 
 **Key technology:** ChromaDB.
 
+### 6.3.1 RAG – PKD Classifier Application
+
+**Purpose:** Provide an interactive application that analyses a company's business profile and suggests relevant PKD classification codes using Retrieval-Augmented Generation.
+
+The `RAG/` directory contains the **PKD Classifier – RAG**, an application developed using the Streamlit framework.
+
+Unlike a notebook-based experiment, the application provides a user interface through which a company description can be entered, analysed and matched with relevant PKD codes.
+
+The solution combines text analysis, information extraction, semantic search and a language model with a dedicated PKD knowledge base.
+
+The application is designed to support preliminary business activity classification by identifying the most relevant PKD codes based on the information provided by the user.
+
+#### Application Files
+
+The main application files are:
+
+| File | Description |
+|---|---|
+| `app.py` | Main Streamlit application. Handles the user interface and coordinates the classification workflow. |
+| `conf.py` | Configuration module containing application configuration and settings. |
+
+The application also uses dedicated modules responsible for text processing, website content extraction, PKD dataset preparation, vector database operations and communication with the language model.
+
+#### Application Configuration
+
+When the application starts, the Streamlit environment is initialised and the required modules are loaded.
+
+The user can select the interface language: **Polish or English**.
+
+The sidebar provides access to the main RAG configuration parameters:
+
+- **Embedding Model:** converts text into numerical vector representations used for semantic similarity searches.
+- **Reranker Model:** reorders retrieved documents according to their relevance to the input query.
+- **Retriever K:** determines the number of documents retrieved from the knowledge base during the search process.
+
+These parameters allow the user to configure selected elements of the information retrieval process.
+
+#### PKD Knowledge Base and Vector Database
+
+The application uses a dedicated dataset containing information about PKD classification codes.
+
+Before the vector database is created, the dataset is divided into two subsets:
+
+- **Training set:** 80% of the data.
+- **Testing set:** 20% of the data.
+
+The division uses stratified sampling to preserve the distribution of individual PKD classes.
+
+The training subset is used to build a vector database using **ChromaDB**.
+
+The classification information is represented as numerical vectors, allowing the system to retrieve relevant descriptions based on semantic similarity rather than exact keyword matching.
+
+This is particularly useful when the wording used by a company differs from the terminology used in official PKD descriptions.
+
+The database initialisation process is cached to prevent unnecessary rebuilding whenever the Streamlit application is refreshed.
+
+#### Input Data – Company Business Description
+
+The application supports two ways of providing company information.
+
+**Method 1 – Manual description**
+
+The user can directly enter a description of the company's business activities into a text field.
+
+This option is useful when a company description is already available or when the user wants to provide selected information manually.
+
+**Method 2 – Website content extraction**
+
+The user can provide the URL of the company's website.
+
+The application retrieves the website content and performs initial text processing, including:
+
+1. Validating the URL.
+2. Downloading website content using an HTTP request.
+3. Limiting the size of the downloaded data.
+4. Parsing the HTML document.
+5. Removing irrelevant elements, such as scripts, styles, navigation sections, headers, footers and forms.
+6. Extracting textual content.
+7. Removing unnecessary characters and excessive whitespace.
+8. Limiting the length of the extracted text.
+
+The cleaned text is then displayed in the application interface.
+
+Importantly, the user can edit the extracted content before starting the classification process.
+
+#### Business Profile Analysis
+
+After the company description has been provided, the user starts the analysis.
+
+The input text is passed to a dedicated text analysis module, which generates a more structured business profile.
+
+The analysis aims to identify the most important information about the company's activities, including:
+
+- Type of business activity.
+- Products and services offered.
+- Manufacturing processes performed.
+- Nature of the company's operations.
+- Main areas of business activity.
+
+The resulting business profile is more concise and structured than the original input.
+
+It serves as the basis for the subsequent semantic search in the PKD knowledge base.
+
+#### Retrieval of Relevant PKD Codes
+
+The generated business profile is passed to the RAG mechanism, which searches the previously prepared ChromaDB vector database.
+
+The retrieval process is based on semantic similarity.
+
+This means that the system can identify relevant PKD descriptions even when the company uses different terminology from that found in the official classification.
+
+The retriever returns a predefined number of the most relevant documents. The number of retrieved results depends on the **Retriever K** parameter configured by the user.
+
+The retrieved information is then processed to identify the corresponding PKD codes.
+
+#### Classification Results
+
+After the retrieval process, the application extracts and organises the suggested PKD codes.
+
+The result-processing stage includes:
+
+- Extracting the retrieved PKD codes.
+- Removing unnecessary textual prefixes.
+- Organising the retrieved results.
+- Formatting the codes by inserting a dot after the first two digits.
+
+The application presents the results in the following way:
+
+- **Main suggested PKD code:** the first retrieved code, representing the primary recommendation.
+- **Additional PKD suggestions:** other retrieved codes that may correspond to different aspects of the company's business activities.
+
+Providing multiple suggestions allows users to consider alternative classifications when a company performs several types of activities or when its business profile is not sufficiently specific.
+
+#### Application Workflow
+
+The complete classification process can be summarised as follows:
+
+```text
+              COMPANY DATA INPUT
+                       |
+             +---------+---------+
+             |                   |
+       Manual text          Website URL
+             |                   |
+             |             Web content
+             |             extraction
+             |                   |
+             |             Text cleaning
+             |                   |
+             +---------+---------+
+                       |
+                       v
+             BUSINESS PROFILE ANALYSIS
+                       |
+                       v
+                STRUCTURED PROFILE
+                       |
+                       v
+               SEMANTIC SEARCH (RAG)
+                       |
+                       v
+             PKD VECTOR DATABASE
+                  (ChromaDB)
+                       |
+                       v
+               RESULTS PROCESSING
+                       |
+                       v
+              SUGGESTED PKD CODES
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+          Main code       Additional codes
+```
+
+#### Error Handling
+
+The application includes mechanisms for handling common input and execution problems, including:
+
+- Missing company descriptions.
+- Invalid URL addresses.
+- Problems downloading website content.
+- Missing data in the RAG database.
+- Invalid responses from the text analysis module.
+- Communication errors involving external services.
+- Unexpected application errors.
+
+Information about detected problems is displayed directly in the application interface.
+
+#### Practical Application and Limitations
+
+The PKD Classifier – RAG is intended to support the preliminary classification of business activities.
+
+It combines natural language processing with information retrieval from a dedicated PKD knowledge base, allowing users to obtain suggested classification codes without having to manually analyse all available PKD descriptions.
+
+The application supports both manually provided business descriptions and information extracted directly from company websites.
+
+**The application generates suggested PKD codes and does not provide a formal or legally binding classification.** The final decision should be made by the user and verified against the applicable PKD classification.
+
 ### 6.4. PEFT – Parameter-Efficient Fine-Tuning
 
 **Purpose:** Demonstrate how a pre-trained language model can be adapted to the business activity classification task using Parameter-Efficient Fine-Tuning techniques.
