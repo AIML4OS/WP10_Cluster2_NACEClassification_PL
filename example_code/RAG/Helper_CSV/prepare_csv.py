@@ -1,10 +1,21 @@
 import numpy as np
 import pandas as pd
 import os
-from typing import Tuple, List
-from typing import List, Tuple
+
+"""
+This module handles the preprocessing and validation of PKD classification data.
+It loads business activity descriptions from a CSV file, cleans and normalizes
+the data, removes invalid and duplicate records, and prepares a DataFrame
+for use in the RAG database.
+"""
 
 def prepare_pkd_data(csv_path: str) ->pd.DataFrame:
+    """
+    Loads PKD data from a CSV file and prepares it for further processing.
+    Selects and renames relevant columns, normalizes business activity
+    descriptions, removes invalid and duplicate records, and returns
+    a cleaned DataFrame.
+    """
     if file_exists(csv_path) == 0:
         return None
     else:
@@ -29,6 +40,12 @@ def prepare_pkd_data(csv_path: str) ->pd.DataFrame:
         return df
 
 def file_exists(csv_path: str) -> bool:
+    """
+    Checks whether the specified CSV file exists.
+
+    Returns:
+        True if the file exists, otherwise False.
+    """
     if not os.path.exists(csv_path):
         return 0
     else:

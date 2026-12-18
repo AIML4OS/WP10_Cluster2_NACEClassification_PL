@@ -4,8 +4,12 @@ RERANKER_MODEL_NAME = "BAAI/bge-reranker-v2-gemma" ##"BAAI/bge-reranker-v2-gemma
 RETRIEVER_K = 10 # How many records we return from retriever 
 RERANKER_K = 3 # How many records return from reranked function
 
-RAG_FILE = "../Dane/ALL_DATA_20.04.2026.csv" # ./source/pkd.csv | ../Dane/ALL_DATA_20.04.2026.csv 
+RAG_FILE = "../Dane/ALL_DATA.csv" # ./source/pkd.csv | ../Dane/ALL_DATA_20.04.2026.csv 
 CHROMA_PATH = "./database/chroma_pkd_pl_train_set"
+
+CLIENT_BASE_URL = "your-api"
+API_KEY = "your-api-key"
+CLASSIFICATION_MODEL = "your-model-for-classifications"
 
 
 # Dictonary lang
