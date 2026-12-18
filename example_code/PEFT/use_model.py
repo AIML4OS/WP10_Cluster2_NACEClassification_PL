@@ -5,6 +5,14 @@ from datasets import Dataset
 from sklearn.metrics import top_k_accuracy_score
 from transformers import AutoTokenizer, AutoModelForSequenceClassification, Trainer, DataCollatorWithPadding
 
+"""
+This module evaluates a pretrained PKD text classification model using
+Top-K accuracy metrics and performs individual business activity predictions.
+It loads the test dataset and label encoder, initializes the tokenizer and
+classification model, preprocesses the test data, and calculates Top-3,
+Top-5, and Top-10 accuracy. It also demonstrates single-text classification
+by mapping the predicted label to its corresponding PKD code.
+"""
 
 data = pd.read_csv('labels_encoder.csv',sep=',')
 df_test = pd.read_csv('../Dane/test_set.csv')
